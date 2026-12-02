@@ -35,14 +35,6 @@ export function ProductsFx({ listKey }: { listKey: string }) {
       gsap.utils.toArray<HTMLElement>('.ps-hero [data-fade], .ps-help [data-fade]').forEach((el) => {
         gsap.from(el, { y: 36, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } })
       })
-      // Chồng ván tách lớp theo cuộn ở đầu trang
-      const deco = document.querySelector<HTMLElement>('.ps-deco')
-      if (deco) {
-        ScrollTrigger.create({
-          trigger: '.ps-hero', start: 'top top', end: 'bottom top', scrub: true,
-          onUpdate: (s) => deco.style.setProperty('--gap', (12 + s.progress * 34).toFixed(1)),
-        })
-      }
     }, root as Element)
 
     const refresh = () => ScrollTrigger.refresh()

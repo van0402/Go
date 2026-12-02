@@ -1,16 +1,21 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, useMemo } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { MAP_COUNTRIES, MAP_POINTS } from './export-map-data'
 import './export-map.css'
-
+import { buildPoint, type MarketInput } from './market-geometry'
 const ISO: Record<string, string> = {
   '276': 'DE', '528': 'NL', '250': 'FR', '826': 'GB', '784': 'AE',
   '682': 'SA', '710': 'ZA', '036': 'AU', '554': 'NZ',
 }
 
-export function ExportMap() {
+export function ExportMap({ markets }: { markets?: MarketInput[] }) {
+  // danh sách admin chọn; trống thì dùng 9 nước mặc định cũ
+  const points = useMemo(() => {
+    const list = markets?.length ? markets : MAP_POINTS.map((p) => ({ id: p.id, code: ISO[p.id] }))
+    return list.flatMap((m) => buildPoint(m) ?? [])
+  }, [markets])
   const rootRef = useRef<HTMLDivElement>(null)
   const paths = useRef<(SVGPathElement | null)[]>([])
   const dots = useRef<(SVGCircleElement | null)[]>([])
@@ -21,9 +26,12 @@ export function ExportMap() {
   const [selected, setSelected] = useState<number | null>(null)
   const [preview, setPreview] = useState<number | null>(null)
   const [paused, setPaused] = useState(false)
+  // Hàng cờ chỉ chạy ngang (và vẽ bộ thứ hai để lặp) khi số cờ dài hơn khung; ít nước thì đứng yên, căn giữa
+  const flagbarRef = useRef<HTMLDivElement>(null)
+  const [marquee, setMarquee] = useState(false)
   const active = preview ?? selected
   const names = new Intl.DisplayNames([locale], { type: 'region' })
-  const countryName = (index: number) => names.of(ISO[MAP_POINTS[index].id]) ?? MAP_POINTS[index].name
+  const countryName = (index: number) => names.of(points[index].code) ?? points[index].name
 
   useEffect(() => {
     const scroll = rootRef.current?.querySelector<HTMLElement>('.map-scroll')
@@ -93,8 +101,21 @@ export function ExportMap() {
     }
   }, [paused])
 
+  useEffect(() => {
+    const bar = flagbarRef.current
+    const set = bar?.querySelector<HTMLElement>('.flag-set')
+    if (!bar || !set) return
+    // Đo bộ cờ đầu tiên (không tính khoảng đệm cuối) so với chiều rộng khung
+    const measure = () => setMarquee(set.scrollWidth - 14 > bar.clientWidth)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(bar)
+    observer.observe(set)
+    return () => observer.disconnect()
+  }, [points, locale])
+
   const toggle = (index: number) => setSelected((current) => current === index ? null : index)
-  const place = active === null ? null : MAP_POINTS[active]
+  const place = active === null ? null : points[active]
   const placeName = active === null ? '' : countryName(active)
   const labelWidth = Math.min(270, placeName.length * 7 + 24)
   const labelX = place ? Math.max(10, Math.min(1260 - labelWidth, place.x - labelWidth / 2)) : 0
@@ -106,7 +127,7 @@ export function ExportMap() {
           <svg className="map-svg" viewBox="0 0 1280 550" role="group" aria-label={t('mapLabel')}>
             <g aria-hidden="true">
               {MAP_COUNTRIES.map((country, i) => {
-                const index = MAP_POINTS.findIndex((point) => point.id === country.id)
+                const index = points.findIndex((point) => point.id === country.id)
                 return (
                   <path
                     key={`${country.id}-${i}`}
@@ -120,14 +141,14 @@ export function ExportMap() {
               })}
             </g>
             <g className={`routes${active !== null ? ' focused' : ''}`} aria-hidden="true">
-              {MAP_POINTS.map((point, i) => (
+              {points.map((point, i) => (
                 <path key={point.id} ref={(node) => { paths.current[i] = node }} className={`route${active === i ? ' active' : ''}`} pathLength={1} d={point.path} />
               ))}
             </g>
             <g aria-hidden="true">
-              {MAP_POINTS.map((point, i) => <circle key={point.id} ref={(node) => { dots.current[i] = node }} r="2.7" className="traveller" opacity="0" style={{ visibility: active === null || active === i ? 'visible' : 'hidden' }} />)}
+              {points.map((point, i) => <circle key={point.id} ref={(node) => { dots.current[i] = node }} r="2.7" className="traveller" opacity="0" style={{ visibility: active === null || active === i ? 'visible' : 'hidden' }} />)}
             </g>
-            {MAP_POINTS.map((point, i) => (
+            {points.map((point, i) => (
               <g
                 key={point.id} className={`pin${active === i ? ' active' : ''}`} opacity=".2"
                 transform={`translate(${point.x} ${point.y})`}
@@ -160,20 +181,29 @@ export function ExportMap() {
           {t('origin')} → {selected === null ? t('globalMarkets') : countryName(selected)}
         </p>
       </div>
-      <div className="flagbar" role="group" aria-label={t('explore')}>
-        {MAP_POINTS.map((point, i) => (
-          <button
-            key={point.id} type="button" className={`flag-button${active === i ? ' active' : ''}`}
-            aria-pressed={selected === i} aria-controls={statusId}
-            onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPreview(i) }}
-            onPointerLeave={() => setPreview(null)}
-            onFocus={() => setPreview(i)} onBlur={() => setPreview(null)}
-            onClick={() => toggle(i)}
-          >
-            <img src={point.flag} alt="" width={29} height={19} />
-            {locale === 'en' ? point.short : countryName(i)}
-          </button>
-        ))}
+      {/* Nhiều cờ: hàng chạy ngang liên tục, bộ nút vẽ 2 lần để vòng lặp liền mạch (bản thứ hai ẩn khỏi trình đọc màn hình).
+          Ít cờ (vừa khung): chỉ vẽ 1 bộ, đứng yên ở giữa, không bị lặp cờ. */}
+      <div className={`flagbar${marquee ? '' : ' is-static'}`} role="group" aria-label={t('explore')} ref={flagbarRef}>
+        <div className="flag-track">
+          {(marquee ? [0, 1] : [0]).map((copy) => (
+            <div className="flag-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {points.map((point, i) => (
+                <button
+                  key={point.id} type="button" className={`flag-button${active === i ? ' active' : ''}`}
+                  aria-pressed={copy === 0 ? selected === i : undefined} aria-controls={copy === 0 ? statusId : undefined}
+                  tabIndex={copy === 1 ? -1 : undefined}
+                  onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPreview(i) }}
+                  onPointerLeave={() => setPreview(null)}
+                  onFocus={() => setPreview(i)} onBlur={() => setPreview(null)}
+                  onClick={() => toggle(i)}
+                >
+                  <img src={point.flag} alt="" width={29} height={19} />
+                  {locale === 'en' ? point.short : countryName(i)}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

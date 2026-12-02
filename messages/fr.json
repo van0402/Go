@@ -166,7 +166,7 @@
       "stats": [
         { "value": "5 000 m²", "label": "Surface de l'usine" },
         { "value": "60", "label": "Conteneurs / mois (production)" },
-        { "value": "80", "label": "Conteneurs / mois (approvisionnement)" },
+        { "value": "60", "label": "Conteneurs / mois (approvisionnement)" },
         { "value": "30 jours", "label": "Délai de livraison moyen" }
       ],
       "lead": "Une seule usine, des volumes planifiés et un process clair de la matière au conteneur, pour que les grosses commandes restent dans les délais.",
@@ -421,7 +421,7 @@
     },
     "intro": {
       "title": "Une marque vietnamienne de contreplaqué tournée vers le marché mondial",
-      "text": "HTPLY VIETNAM a été fondée en 2021, spécialisée dans le contreplaqué et les panneaux de bois industriels pour le marché B2B international. Avec une usine d'environ 5 000 m² et une capacité d'approvisionnement allant jusqu'à 80 conteneurs/mois, HTPLY développe ses gammes de contreplaqué filmé, antidérapant et industriel, tout en ciblant les marchés européen et moyen-oriental. L'entreprise fonde sa stratégie d'expansion internationale sur une qualité constante, une capacité d'approvisionnement fiable et un développement durable."
+      "text": "HTPLY VIETNAM a été fondée en 2021, spécialisée dans le contreplaqué et les panneaux de bois industriels pour le marché B2B international. Avec une usine d'environ 5 000 m² et une capacité d'approvisionnement allant jusqu'à 60 conteneurs/mois, HTPLY développe ses gammes de contreplaqué filmé, antidérapant et industriel, tout en ciblant les marchés européen et moyen-oriental. L'entreprise fonde sa stratégie d'expansion internationale sur une qualité constante, une capacité d'approvisionnement fiable et un développement durable."
     },
     "metrics": {
       "qualityLabel": "Contrôle qualité",
@@ -453,12 +453,11 @@
     "history": {
       "milestonesLabel": "Les étapes de notre entreprise",
       "futureLabel": "Perspectives d'avenir",
-      "replayLabel": "Rejouer le parcours",
       "title": "Des fondations initiales à une capacité d'approvisionnement mondiale.",
       "items": [
         { "title": "Fondation", "desc": "HTPLY VIETNAM voit le jour, élargissant son activité au marché du contreplaqué technique." },
         { "title": "Développement produit", "desc": "Construction d'un portefeuille Film Faced, Anti-Slip et Commercial Plywood pour les marchés internationaux." },
-        { "title": "Renforcement des capacités", "desc": "Capacité de production et d'approvisionnement finalisée à l'échelle de 5 000 m², avec un objectif de 80 conteneurs/mois." },
+        { "title": "Renforcement des capacités", "desc": "Capacité de production et d'approvisionnement finalisée à l'échelle de 5 000 m², avec un objectif de 60 conteneurs/mois." },
         { "title": "Standardisation qualité", "desc": "Renforcement du contrôle des matières, du pressage, de la stabilité et de la traçabilité." },
         { "title": "Expansion mondiale", "desc": "Élargissement des marchés B2B en Europe, au Moyen-Orient et à l'international." }
       ]
@@ -791,9 +790,18 @@
     "formTitle": "Demander un devis",
     "formSubtitle": "Parlez-nous de votre projet et de vos besoins.",
     "required": "* Champs obligatoires",
+    "reachTitle": "Parlez-nous directement",
+    "reachReply": "Réponse sous 24 h",
+    "reachPhone": "Téléphone · Zalo · WhatsApp",
+    "reachEmail": "E-mail",
+    "reachCallLabel": "Appeler HTPLY",
+    "reachMailLabel": "Écrire à HTPLY",
+    "reachCopy": "Copier",
+    "reachCopied": "Copié",
     "summaryLabel": "Votre demande",
     "groupContact": "Coordonnées",
     "groupProduct": "Besoins produit",
+    "otherProductOption": "Autre",
     "labels": {
       "fullName": "Nom complet",
       "company": "Société",
@@ -802,6 +810,7 @@
       "country": "Pays",
       "targetMarket": "Marché cible",
       "product": "Produit souhaité",
+      "otherProduct": "Nom du produit",
       "quantity": "Quantité estimée",
       "incoterm": "Incoterm souhaité",
       "timing": "Délai de commande prévu",
@@ -814,6 +823,7 @@
       "phone": "+33 ...",
       "country": "Pays / région",
       "targetMarket": "UE, Moyen-Orient, autre...",
+      "otherProduct": "Indiquez le produit dont vous avez besoin",
       "quantity": "ex. 2 conteneurs de 40'",
       "message": "Précisez l’épaisseur, les dimensions, l’âme, la colle, la surface, l’emballage, le marché cible ou toute exigence technique..."
     },
@@ -897,5 +907,14 @@
     "whatsapp": "Discuter sur WhatsApp",
     "email": "Nous écrire",
     "call": "Nous appeler"
+  },
+  "seo": {
+    "home": { "title": "HTPLY Vietnam | Fabricant et exportateur de contreplaqué", "description": "HTPLY VIETNAM fabrique et exporte du contreplaqué filmé, antidérapant, brut et du LVL depuis le Vietnam vers l'Europe, le Moyen-Orient et le monde entier." },
+    "about": { "title": "À propos de HTPLY | Marque vietnamienne de contreplaqué", "description": "Découvrez HTPLY VIETNAM : notre histoire, nos valeurs, nos marchés d'export et notre capacité de production de contreplaqué technique." },
+    "products": { "title": "Produits contreplaqué | HTPLY Vietnam", "description": "Contreplaqué filmé, antidérapant, brut et LVL conçus pour la construction, le transport et l'industrie. Demandez un devis." },
+    "factory": { "title": "Notre usine | HTPLY Vietnam", "description": "Découvrez l'usine HTPLY : processus de production, pressage et contrôle qualité." },
+    "quality": { "title": "Contrôle qualité | HTPLY Vietnam", "description": "Comment HTPLY maîtrise les matières premières, le pressage, la stabilité et la traçabilité pour une qualité de contreplaqué constante." },
+    "contact": { "title": "Contact et demande de devis | HTPLY Vietnam", "description": "Envoyez vos besoins en contreplaqué à HTPLY VIETNAM. Indiquez produit, quantité et destination, nous vous répondrons avec un devis." },
+    "news": { "title": "Actualités | HTPLY Vietnam", "description": "Dernières actualités, nouveautés produits et analyses du secteur du contreplaqué par HTPLY VIETNAM." }
   }
 }

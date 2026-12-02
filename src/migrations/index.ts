@@ -9,6 +9,9 @@ import * as migration_20261009_081159_products_home from './20261009_081159_prod
 import * as migration_20261012_074458_media_objectkey from './20261012_074458_media_objectkey';
 import * as migration_20261114_080550_add_product_parent from './20261114_080550_add_product_parent';
 import * as migration_20261117_025750_add_product_downloads from './20261117_025750_add_product_downloads';
+import * as migration_20261119_092303_add_home_and_about_globals from './20261119_092303_add_home_and_about_globals';
+import * as migration_20261120_022018_add_factory_page from './20261120_022018_add_factory_page';
+import * as migration_20261120_081644_add_about_history from './20261120_081644_add_about_history';
 
 export const migrations = [
   {
@@ -64,6 +67,21 @@ export const migrations = [
   {
     up: migration_20261117_025750_add_product_downloads.up,
     down: migration_20261117_025750_add_product_downloads.down,
-    name: '20261117_025750_add_product_downloads'
+    name: '20261117_025750_add_product_downloads',
+  },
+  {
+    up: migration_20261119_092303_add_home_and_about_globals.up,
+    down: migration_20261119_092303_add_home_and_about_globals.down,
+    name: '20261119_092303_add_home_and_about_globals',
+  },
+  {
+    up: migration_20261120_022018_add_factory_page.up,
+    down: migration_20261120_022018_add_factory_page.down,
+    name: '20261120_022018_add_factory_page',
+  },
+  {
+    up: migration_20261120_081644_add_about_history.up,
+    down: migration_20261120_081644_add_about_history.down,
+    name: '20261120_081644_add_about_history'
   },
 ];

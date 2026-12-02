@@ -167,13 +167,13 @@
       "stats": [
         { "value": "5,000 m²", "label": "Factory footprint" },
         { "value": "60", "label": "Containers / month (production)" },
-        { "value": "80", "label": "Containers / month (supply)" },
+        { "value": "60", "label": "Containers / month (supply)" },
         { "value": "30 days", "label": "Average delivery time" }
       ],
   "stats": [
     { "value": "5,000 m²", "label": "Factory footprint" },
     { "value": "60", "label": "Containers / month (production)" },
-    { "value": "80", "label": "Containers / month (supply)" },
+    { "value": "60", "label": "Containers / month (supply)" },
     { "value": "30 days", "label": "Average delivery time" }
   ],
   "cards": [
@@ -459,12 +459,11 @@
     "history": {
       "milestonesLabel": "Company milestones",
       "futureLabel": "Future direction",
-      "replayLabel": "Replay journey",
       "title": "From early foundations to global supply capability.",
       "items": [
         { "title": "Founded", "desc": "HTPLY VIETNAM is established, expanding into the technical plywood market." },
         { "title": "Product development", "desc": "Built a portfolio of Film Faced, Anti-Slip and Commercial Plywood for international markets." },
-        { "title": "Capacity building", "desc": "Completed production and supply capacity at a scale of 5,000 m², targeting 80 containers/month." },
+        { "title": "Capacity building", "desc": "Completed production and supply capacity at a scale of 5,000 m², targeting 60 containers/month." },
         { "title": "Quality standardization", "desc": "Strengthened control over materials, pressing, stability and traceability." },
         { "title": "Going global", "desc": "Expanding B2B markets in Europe, the Middle East and internationally." }
       ]
@@ -760,9 +759,18 @@
     "formTitle": "Request a quote",
     "formSubtitle": "Tell us about your project and requirements.",
     "required": "* Required fields",
+    "reachTitle": "Talk to us directly",
+    "reachReply": "Reply within 24h",
+    "reachPhone": "Phone · Zalo · WhatsApp",
+    "reachEmail": "Email",
+    "reachCallLabel": "Call HTPLY",
+    "reachMailLabel": "Email HTPLY",
+    "reachCopy": "Copy",
+    "reachCopied": "Copied",
     "summaryLabel": "Your request",
     "groupContact": "Contact information",
     "groupProduct": "Product requirements",
+    "otherProductOption": "Other",
     "labels": {
       "fullName": "Full name",
       "company": "Company",
@@ -771,6 +779,7 @@
       "country": "Country",
       "targetMarket": "Target market",
       "product": "Product of interest",
+      "otherProduct": "Product name",
       "quantity": "Estimated quantity",
       "incoterm": "Preferred Incoterm",
       "timing": "Expected order timing",
@@ -783,6 +792,7 @@
       "phone": "+84 ...",
       "country": "Country / region",
       "targetMarket": "EU, Middle East, other...",
+      "otherProduct": "Enter the product you need",
       "quantity": "e.g. 2 × 40' containers",
       "message": "Please include thickness, dimensions, core material, glue type, surface, packaging, target market or any technical requirements..."
     },
@@ -866,5 +876,14 @@
     "whatsapp": "Chat on WhatsApp",
     "email": "Email us",
     "call": "Call us"
+  },
+  "seo": {
+    "home": { "title": "HTPLY Vietnam | Plywood Manufacturer & Exporter", "description": "HTPLY VIETNAM manufactures and exports film faced, anti-slip, raw plywood and LVL from Vietnam to Europe, the Middle East and worldwide." },
+    "about": { "title": "About HTPLY | Vietnamese Plywood Brand", "description": "Learn about HTPLY VIETNAM: our history, values, export markets and production capacity for technical plywood." },
+    "products": { "title": "Plywood Products | HTPLY Vietnam", "description": "Film faced, anti-slip, raw plywood and LVL developed for construction, transport and industrial use. Request a quote." },
+    "factory": { "title": "Our Factory | HTPLY Vietnam", "description": "Take a look inside the HTPLY plywood factory: production process, pressing and quality control." },
+    "quality": { "title": "Quality Control | HTPLY Vietnam", "description": "How HTPLY controls materials, pressing, stability and traceability to deliver consistent plywood quality." },
+    "contact": { "title": "Contact & Request a Quote | HTPLY Vietnam", "description": "Send your plywood requirements to HTPLY VIETNAM. Tell us the product, quantity and destination and we will reply with a quote." },
+    "news": { "title": "News & Insights | HTPLY Vietnam", "description": "Latest news, product updates and plywood industry insights from HTPLY VIETNAM." }
   }
 }

@@ -117,11 +117,19 @@ export interface Config {
     header: Header;
     footer: Footer;
     'contact-options': ContactOption;
+    'home-hero': HomeHero;
+    'home-core-values': HomeCoreValue;
+    'about-page': AboutPage;
+    'factory-page': FactoryPage;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'contact-options': ContactOptionsSelect<false> | ContactOptionsSelect<true>;
+    'home-hero': HomeHeroSelect<false> | HomeHeroSelect<true>;
+    'home-core-values': HomeCoreValuesSelect<false> | HomeCoreValuesSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'factory-page': FactoryPageSelect<false> | FactoryPageSelect<true>;
   };
   locale: 'en' | 'fr' | 'es';
   widgets: {
@@ -2041,6 +2049,376 @@ export interface ContactOption {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-hero".
+ */
+export interface HomeHero {
+  id: number;
+  /**
+   * e.g. Vietnam Leading Plywood Exporter
+   */
+  kicker?: string | null;
+  /**
+   * e.g. Built for quality.
+   */
+  titleLine1?: string | null;
+  /**
+   * e.g. Made for the world
+   */
+  titleLine2?: string | null;
+  /**
+   * e.g. Get a quote
+   */
+  ctaQuote?: string | null;
+  /**
+   * e.g. Explore products
+   */
+  ctaProducts?: string | null;
+  /**
+   * e.g. About HTPLY
+   */
+  aboutKicker?: string | null;
+  /**
+   * e.g. Trust built into every sheet
+   */
+  aboutTitle?: string | null;
+  aboutIntro?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-core-values".
+ */
+export interface HomeCoreValue {
+  id: number;
+  /**
+   * e.g. Core values
+   */
+  kicker?: string | null;
+  /**
+   * e.g. Quality you can check. Information you can see. Results you can repeat.
+   */
+  introTitle?: string | null;
+  introText?: string | null;
+  /**
+   * e.g. Quality. Keep it short (max 14 characters) so it fits inside the wheel
+   */
+  value1Name?: string | null;
+  /**
+   * Shown when a visitor hovers or taps this part of the wheel
+   */
+  value1Description?: string | null;
+  /**
+   * e.g. Transparency. Keep it short (max 14 characters) so it fits inside the wheel
+   */
+  value2Name?: string | null;
+  /**
+   * Shown when a visitor hovers or taps this part of the wheel
+   */
+  value2Description?: string | null;
+  /**
+   * e.g. Consistency. Keep it short (max 14 characters) so it fits inside the wheel
+   */
+  value3Name?: string | null;
+  /**
+   * Shown when a visitor hovers or taps this part of the wheel
+   */
+  value3Description?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  /**
+   * e.g. A Vietnamese plywood brand built for the global market (max 80 characters)
+   */
+  whoTitle?: string | null;
+  /**
+   * e.g. HTPLY VIETNAM was founded in 2021… (max 600 characters)
+   */
+  whoText?: string | null;
+  /**
+   * Pick a country: the map highlight, pin, route line, flag and translated name are created automatically. Leave empty to show the default list.
+   */
+  markets?:
+    | {
+        country:
+          | '004'
+          | '008'
+          | '012'
+          | '024'
+          | '032'
+          | '051'
+          | '036'
+          | '040'
+          | '031'
+          | '044'
+          | '050'
+          | '112'
+          | '056'
+          | '084'
+          | '204'
+          | '064'
+          | '068'
+          | '070'
+          | '072'
+          | '076'
+          | '096'
+          | '100'
+          | '854'
+          | '108'
+          | '116'
+          | '120'
+          | '124'
+          | '140'
+          | '148'
+          | '152'
+          | '170'
+          | '188'
+          | '384'
+          | '191'
+          | '192'
+          | '196'
+          | '203'
+          | '180'
+          | '208'
+          | '262'
+          | '214'
+          | '218'
+          | '818'
+          | '222'
+          | '226'
+          | '232'
+          | '233'
+          | '748'
+          | '231'
+          | '238'
+          | '242'
+          | '246'
+          | '250'
+          | '260'
+          | '266'
+          | '268'
+          | '276'
+          | '288'
+          | '300'
+          | '304'
+          | '320'
+          | '324'
+          | '624'
+          | '328'
+          | '332'
+          | '340'
+          | '348'
+          | '352'
+          | '356'
+          | '360'
+          | '368'
+          | '372'
+          | '364'
+          | '376'
+          | '380'
+          | '388'
+          | '392'
+          | '400'
+          | '398'
+          | '404'
+          | '414'
+          | '417'
+          | '418'
+          | '428'
+          | '422'
+          | '426'
+          | '430'
+          | '434'
+          | '440'
+          | '442'
+          | '450'
+          | '454'
+          | '458'
+          | '466'
+          | '478'
+          | '484'
+          | '498'
+          | '496'
+          | '499'
+          | '504'
+          | '508'
+          | '104'
+          | '516'
+          | '524'
+          | '528'
+          | '540'
+          | '554'
+          | '558'
+          | '562'
+          | '566'
+          | '408'
+          | '578'
+          | '512'
+          | '586'
+          | '591'
+          | '598'
+          | '600'
+          | '156'
+          | '604'
+          | '608'
+          | '616'
+          | '620'
+          | '630'
+          | '634'
+          | '178'
+          | '270'
+          | '642'
+          | '643'
+          | '646'
+          | '682'
+          | '686'
+          | '688'
+          | '694'
+          | '703'
+          | '705'
+          | '090'
+          | '706'
+          | '710'
+          | '410'
+          | '728'
+          | '724'
+          | '144'
+          | '275'
+          | '729'
+          | '740'
+          | '752'
+          | '756'
+          | '760'
+          | '158'
+          | '762'
+          | '764'
+          | '807'
+          | '626'
+          | '768'
+          | '780'
+          | '788'
+          | '792'
+          | '795'
+          | '800'
+          | '804'
+          | '784'
+          | '826'
+          | '834'
+          | '840'
+          | '858'
+          | '860'
+          | '548'
+          | '862'
+          | '732'
+          | '887'
+          | '894'
+          | '716';
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * e.g. From early foundations to global supply capability.
+   */
+  historyTitle?: string | null;
+  /**
+   * One row = one wooden board, from left (lowest) to right (highest). Drag ⠿ to change the order. Up to 6 boards. Leave empty to show the default list.
+   */
+  milestones?:
+    | {
+        /**
+         * e.g. 2021
+         */
+        year: number;
+        /**
+         * Tick for a plan that has not happened yet. Usually only the last board.
+         */
+        future?: boolean | null;
+        /**
+         * Short, 1–3 words. e.g. Founded
+         */
+        title?: string | null;
+        /**
+         * One or two sentences (max 160 characters) so it fits on the board.
+         */
+        desc?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "factory-page".
+ */
+export interface FactoryPage {
+  id: number;
+  /**
+   * e.g. Where quality begins with process
+   */
+  heroTitle?: string | null;
+  /**
+   * e.g. From raw materials to export packaging…
+   */
+  heroText?: string | null;
+  /**
+   * Wide landscape photo (at least 1920 px wide). Leave empty to keep the current photo.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * e.g. A production system organized for export
+   */
+  overviewTitle?: string | null;
+  overviewText1?: string | null;
+  overviewText2?: string | null;
+  /**
+   * Up to 5 photos, shown in this order in the collage. A row left without a photo or caption keeps the default one. Leave the list empty to keep all current photos.
+   */
+  photos?:
+    | {
+        caption?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  badgeValue?: string | null;
+  /**
+   * e.g. Factory footprint
+   */
+  badgeLabel?: string | null;
+  /**
+   * e.g. From veneer to finished product
+   */
+  flowTitle?: string | null;
+  processText?: string | null;
+  /**
+   * MP4 file, ideally under 20 MB so it loads fast. Leave empty to keep the current video.
+   */
+  video?: (number | null) | Media;
+  /**
+   * Image shown before the video plays.
+   */
+  videoPoster?: (number | null) | Media;
+  /**
+   * e.g. HTPLY Vietnam
+   */
+  videoLabel?: string | null;
+  /**
+   * e.g. Production process
+   */
+  videoTitle?: string | null;
+  videoDuration?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -2130,6 +2508,99 @@ export interface ContactOptionsSelect<T extends boolean = true> {
         active?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-hero_select".
+ */
+export interface HomeHeroSelect<T extends boolean = true> {
+  kicker?: T;
+  titleLine1?: T;
+  titleLine2?: T;
+  ctaQuote?: T;
+  ctaProducts?: T;
+  aboutKicker?: T;
+  aboutTitle?: T;
+  aboutIntro?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-core-values_select".
+ */
+export interface HomeCoreValuesSelect<T extends boolean = true> {
+  kicker?: T;
+  introTitle?: T;
+  introText?: T;
+  value1Name?: T;
+  value1Description?: T;
+  value2Name?: T;
+  value2Description?: T;
+  value3Name?: T;
+  value3Description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  whoTitle?: T;
+  whoText?: T;
+  markets?:
+    | T
+    | {
+        country?: T;
+        id?: T;
+      };
+  historyTitle?: T;
+  milestones?:
+    | T
+    | {
+        year?: T;
+        future?: T;
+        title?: T;
+        desc?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "factory-page_select".
+ */
+export interface FactoryPageSelect<T extends boolean = true> {
+  heroTitle?: T;
+  heroText?: T;
+  heroImage?: T;
+  overviewTitle?: T;
+  overviewText1?: T;
+  overviewText2?: T;
+  photos?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+        id?: T;
+      };
+  badgeValue?: T;
+  badgeLabel?: T;
+  flowTitle?: T;
+  processText?: T;
+  video?: T;
+  videoPoster?: T;
+  videoLabel?: T;
+  videoTitle?: T;
+  videoDuration?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
