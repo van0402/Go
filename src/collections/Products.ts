@@ -143,7 +143,6 @@ export const Products: CollectionConfig = {
     update: authenticated,
   },
   admin: {
-    group: 'Catalog',
     defaultColumns: ['name', 'parent', 'updatedAt'],
     useAsTitle: 'name',
     components: {

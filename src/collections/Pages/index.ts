@@ -38,7 +38,6 @@ export const Pages: CollectionConfig<'pages'> = {
     slug: true,
   },
   admin: {
-    group: 'Content',
     hidden: hiddenInAdmin,
     defaultColumns: ['title', 'slug', 'updatedAt'],
     livePreview: {

@@ -25,7 +25,6 @@ export const Media: CollectionConfig = {
     update: authenticated,
   },
   admin: {
-    group: 'Content',
     hidden: hiddenInAdmin,
   },
   fields: [

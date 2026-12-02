@@ -15,7 +15,6 @@ export const Categories: CollectionConfig = {
     update: authenticated,
   },
   admin: {
-    group: 'Content',
     useAsTitle: 'title',
   },
   fields: [

@@ -19,7 +19,6 @@ export const Inquiries: CollectionConfig = {
     delete: authenticated,
   },
   admin: {
-    group: 'Sales',
     useAsTitle: 'fullName',
     defaultColumns: ['fullName', 'company', 'country', 'email', 'status', 'createdAt'],
   },
