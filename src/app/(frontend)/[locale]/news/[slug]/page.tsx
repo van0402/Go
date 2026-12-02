@@ -11,7 +11,7 @@ type Locale = 'en' | 'fr' | 'es'
 type Args = { params: Promise<{ locale: Locale; slug: string }> }
 
 export async function generateStaticParams() {
-  return []
+  return [];
 }
 
 const queryPost = cache(async (slug: string, locale: Locale, draft: boolean) => {

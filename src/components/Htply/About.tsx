@@ -2,7 +2,6 @@
 
 import { useTranslations } from 'next-intl'
 import { SplitTitle } from './SplitTitle'
-import { SectionStack } from './SectionStack'
 import type { HomeHero } from '@/payload-types'
 
 // Chữ do admin nhập ở global "Home · Hero"; ô nào để trống thì dùng chữ mặc định trong messages
@@ -11,8 +10,6 @@ export function About({ hero }: { hero?: HomeHero | null }) {
 
   return (
     <section id="about" className="dz-sec dz-about">
-      <SectionStack side="l" />
-      <SectionStack side="r" />
       <div className="dz-wrap dz-about-grid">
         <div className="dz-about-txt">
           <div>

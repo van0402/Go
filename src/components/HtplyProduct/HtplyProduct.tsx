@@ -11,7 +11,6 @@ import type { ProductCard } from '@/utilities/getProducts'
 
 type View = 'showcase' | 'grid'
 const VIEW_KEY = 'htply-products-view'
-const LAYERS = Array.from({ length: 8 }, (_, i) => i)
 
 // Tiêu đề tách từng từ để hiệu ứng trượt lên từ sau tấm che (xem ProductsFx.tsx)
 function Split({ text, as: Tag = 'h2' }: { text: string; as?: 'h1' | 'h2' | 'h3' }) {
@@ -75,13 +74,6 @@ export function HtplyProduct({ products }: { products: ProductCard[] }) {
 
   const hero = (
     <section className="ps-hero">
-      <div className="ps-deco" aria-hidden="true">
-        <div className="ps-plane">
-          {LAYERS.map((i) => (
-            <i key={i} className={`ps-lay ${i % 2 ? 'g2' : 'g1'}${i === 7 ? ' cap' : ''}`} style={{ '--i': i, '--k': (i / 7).toFixed(2) } as React.CSSProperties} />
-          ))}
-        </div>
-      </div>
       <div className="ps-wrap">
         <Split text={tp('heroTitle')} as="h1" />
         <p className="ps-sub" data-fade>{tp('heroSub')}</p>

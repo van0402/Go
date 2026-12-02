@@ -1,0 +1,29 @@
+# .env VẪN được đưa vào lúc build: Dockerfile.prod trên VPS cần nó cho `next build`
+# (NEXT_PUBLIC_SERVER_URL được ghi cứng vào bản build). Lưu ý: Next standalone tự chép
+# .env vào image cuối, nên image này chứa bí mật -> không push image lên registry công khai.
+# Các bản sao lưu .env cũ (.env.backup-*, .env.bak-*) và .env.local thì không cần, loại bỏ.
+.env.*
+!.env.example
+test.env
+
+# Cài/build lại bên trong Docker
+node_modules
+.next
+.swc-cache
+tsconfig.tsbuildinfo
+
+# Ảnh khách upload: mount volume riêng trên VPS, không lấy bản ở máy dev
+public/media
+
+# Không cần trong image
+.git
+.vscode
+.claude
+tests
+test-results
+playwright-report
+blob-report
+tmp-db.cjs
+docker-compose.yml
+Dockerfile
+*.log
